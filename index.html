@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Class Hub</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+body{
+  background:#f5f7fb;
+  color:#111827;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  padding:40px 25px 20px;
+}
+
+header h1{
+  font-size:42px;
+  font-weight:700;
+}
+
+header p{
+  color:#6b7280;
+  margin-top:8px;
+}
+
+/* ===== MAIN ===== */
+
+.container{
+  width:92%;
+  max-width:1100px;
+  margin:auto;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+/* ===== CARD ===== */
+
+.card{
+  background:white;
+  border-radius:28px;
+  padding:24px;
+  box-shadow:
+  0 4px 20px rgba(0,0,0,0.04);
+  transition:0.2s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+}
+
+.card h2{
+  font-size:22px;
+  margin-bottom:18px;
+}
+
+.card p{
+  color:#6b7280;
+  line-height:1.7;
+}
+
+.item{
+  padding:14px 0;
+  border-bottom:1px solid #eef2f7;
+}
+
+.item:last-child{
+  border:none;
+}
+
+/* ===== FILES ===== */
+
+.file{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid #eef2f7;
+}
+
+.file:last-child{
+  border:none;
+}
+
+.file a{
+  text-decoration:none;
+  color:#2563eb;
+  font-weight:600;
+}
+
+/* ===== BUTTON ===== */
+
+.add-btn{
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  width:68px;
+  height:68px;
+  border:none;
+  border-radius:50%;
+  background:#2563eb;
+  color:white;
+  font-size:36px;
+  cursor:pointer;
+  box-shadow:
+  0 10px 25px rgba(37,99,235,0.3);
+  transition:0.2s;
+}
+
+.add-btn:hover{
+  transform:scale(1.06);
+}
+
+/* ===== POPUP ===== */
+
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.2);
+  backdrop-filter:blur(6px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.popup-box{
+  width:100%;
+  max-width:420px;
+  background:white;
+  border-radius:30px;
+  padding:30px;
+}
+
+.popup-box h2{
+  margin-bottom:20px;
+}
+
+.input{
+  width:100%;
+  padding:16px;
+  margin-bottom:14px;
+  border:none;
+  border-radius:16px;
+  background:#f3f4f6;
+  font-size:15px;
+}
+
+.submit{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:16px;
+  background:#2563eb;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+  text-align:center;
+  padding:50px 20px;
+  color:#9ca3af;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Class Hub</h1>
+  <p>クラス用の共有ページ</p>
+</header>
+
+<div class="container">
+
+  <div class="grid">
+
+    <!-- TIME TABLE -->
+    <div class="card">
+      <h2>📚 今日の授業</h2>
+
+      <div class="item">
+        数学
+      </div>
+
+      <div class="item">
+        英語
+      </div>
+
+      <div class="item">
+        理科
+      </div>
+
+      <div class="item">
+        体育
+      </div>
+    </div>
+
+    <!-- HOMEWORK -->
+    <div class="card">
+      <h2>📝 提出物</h2>
+
+      <div class="item">
+        数学ワーク P12
+      </div>
+
+      <div class="item">
+        英単語テスト
+      </div>
+
+      <div class="item">
+        理科プリント
+      </div>
+    </div>
+
+    <!-- FILES -->
+    <div class="card">
+      <h2>📂 最新ファイル</h2>
+
+      <div id="fileList">
+
+      </div>
+
+    </div>
+
+    <!-- MEMO -->
+    <div class="card">
+      <h2>📌 お知らせ</h2>
+
+      <p>
+        テスト期間中。<br>
+        提出期限に注意。
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FLOAT BUTTON -->
+<button class="add-btn" onclick="openPopup()">
+  +
+</button>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+  <div class="popup-box">
+
+    <h2>ファイル追加</h2>
+
+    <input
+      class="input"
+      id="fileName"
+      placeholder="表示名">
+
+    <input
+      class="input"
+      id="fileLink"
+      placeholder="ファイルURL">
+
+    <button
+      class="submit"
+      onclick="addFile()">
+      追加
+    </button>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Class Hub
+</footer>
+
+<script>
+
+const popup =
+document.getElementById("popup");
+
+const fileList =
+document.getElementById("fileList");
+
+function openPopup(){
+  popup.style.display = "flex";
+}
+
+popup.addEventListener("click",(e)=>{
+  if(e.target === popup){
+    popup.style.display = "none";
+  }
+});
+
+function addFile(){
+
+  const name =
+  document.getElementById("fileName").value;
+
+  const link =
+  document.getElementById("fileLink").value;
+
+  if(name === "" || link === ""){
+    alert("入力してください");
+    return;
+  }
+
+  const file =
+  document.createElement("div");
+
+  file.className = "file";
+
+  file.innerHTML = `
+    <span>${name}</span>
+    <a href="${link}" target="_blank">
+      開く
+    </a>
+  `;
+
+  fileList.prepend(file);
+
+  document.getElementById("fileName").value = "";
+  document.getElementById("fileLink").value = "";
+
+  popup.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
